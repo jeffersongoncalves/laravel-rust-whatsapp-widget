@@ -1,0 +1,3 @@
+{% include "whatsapp-widget::styles" %}
+<link rel="stylesheet" href="{{ vendor_asset("whatsapp-widget", "css/app.css") }}">
+<script src="{{ vendor_asset("whatsapp-widget", "js/app.js") }}" defer{% if csp_nonce() %} nonce="{{ csp_nonce() }}"{% endif %}></script>

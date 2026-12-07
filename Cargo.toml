@@ -1,0 +1,19 @@
+[package]
+name = "laravel-rust-whatsapp-widget"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Floating WhatsApp contact widget for Laravel for Rust: agents table, embedded views, CSS/JS/audio assets, 18 locales, open-hours hook, signed redirect page and a token-protected agents API"
+license = "MIT"
+repository = "https://github.com/jeffersongoncalves/laravel-rust-whatsapp-widget"
+keywords = ["laravel", "whatsapp", "widget", "chat", "support"]
+
+[dependencies]
+form_urlencoded = "1"
+laravel-rust = { version = "0.2.0", default-features = false, features = ["database"] }
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+laravel-rust = { version = "0.2.0", default-features = false, features = ["database-sqlite", "minijinja"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

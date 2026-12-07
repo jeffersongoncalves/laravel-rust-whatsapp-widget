@@ -1,0 +1,55 @@
+<div class="ww-container ww-floating {% if config.position == "left" %}bottom-left{% else %}bottom-right{% endif %}">
+    <span id="contact-trigger" class="ww-whatsapp-icon-only">
+        <img class="icon" alt="{{ t.icon_alt }}" src="{{ trigger_icon }}">
+    </span>
+    <div id="notification-badge">{{ agents | length }}</div>
+    <ul class="ww-whatsapp-content">
+        <li class="ww-content-header">
+            <a class="close-chat" title="{{ t.close_title }}">{{ t.close }}</a>
+            <img class="icon" alt="{{ t.icon_alt }}" src="{{ trigger_icon }}">
+            <h5>
+                {{ config.name }}
+                <span>{% if closed %}{{ status }}{% else %}{{ t.we_are_available }}{% endif %}</span>
+            </h5>
+        </li>
+        {%- for agent in agents %}
+        <li class="{% if closed %}unavailable{% else %}available{% endif %}">
+            <a class="ww-whatsapp-button" target="_blank" data-agent="{{ agent.id }}" data-number="{{ agent.phone }}" rel="nofollow" href="{{ agent.link }}">
+                <img width="60" height="60" class="ww-whatsapp-avatar ww-image" alt="{{ agent.name }}" src="{{ agent.avatar }}"/>
+                <span class="ww-whatsapp-text">
+                    <span class="ww-whatsapp-label">
+                        <span class="status">{% if closed %}{{ t.offline }}{% else %}{{ t.online }}{% endif %}</span>
+                    </span>
+                    {{ agent.name }}
+                </span>
+            </a>
+        </li>
+        {%- endfor %}
+        <li class="ww-content-footer">
+            <p></p>
+        </li>
+    </ul>
+    {%- if config.audio and not closed %}
+    <audio id="ww-whatsapp-audio" preload="auto">
+        <source src="{{ vendor_asset("whatsapp-widget", "midia/alert.mp3") }}" type="audio/mpeg"/>
+    </audio>
+    <script type="text/javascript"{% if csp_nonce() %} nonce="{{ csp_nonce() }}"{% endif %}>
+        var playSingleDay = {{ config.play_audio_daily | tojson }};
+        var date = new Date();
+        date.setTime(+date + (24 * 60 * 60 * 1000));
+
+        setTimeout(function () {
+            var audio = document.getElementById('ww-whatsapp-audio');
+            if (document.cookie.indexOf("play=") == -1) {
+                document.cookie = "play=true;expires=" + date.toGMTString() + "; path=/";
+            } else if (playSingleDay) {
+                return;
+            }
+            var promise = audio.play();
+            if (promise !== undefined) {
+                promise.catch(function () {});
+            }
+        }, 3000)
+    </script>
+    {%- endif %}
+</div>

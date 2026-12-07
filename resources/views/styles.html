@@ -1,0 +1,16 @@
+<style{% if csp_nonce() %} nonce="{{ csp_nonce() }}"{% endif %}>
+    :root {
+        --ww-primary: {{ config.colors.primary }};
+        --ww-primary-text: {{ config.colors.primary_text }};
+        --ww-badge: {{ config.colors.badge }};
+        --ww-modal-bg: {{ config.colors.modal_bg }};
+        --ww-modal-text: {{ config.colors.modal_text }};
+        --ww-modal-muted: {{ config.colors.modal_muted }};
+        --ww-online: {{ config.colors.online }};
+        --ww-redirect-bg: {{ config.redirect.background }};
+        --ww-redirect-text: {{ config.redirect.text }};
+        --ww-redirect-name: {{ config.redirect.name }};
+        --ww-redirect-accent: {{ config.redirect.accent }};
+        --ww-redirect-spinner: {{ config.redirect.spinner }};
+    }
+</style>
