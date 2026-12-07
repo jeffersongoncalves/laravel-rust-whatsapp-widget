@@ -2,6 +2,10 @@
 
 # Laravel Rust WhatsApp Widget
 
+[![Release](https://img.shields.io/github/v/release/jeffersongoncalves/laravel-rust-whatsapp-widget?style=flat-square)](https://github.com/jeffersongoncalves/laravel-rust-whatsapp-widget/releases)
+[![Tests](https://img.shields.io/github/actions/workflow/status/jeffersongoncalves/laravel-rust-whatsapp-widget/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/jeffersongoncalves/laravel-rust-whatsapp-widget/actions/workflows/tests.yml)
+[![License](https://img.shields.io/github/license/jeffersongoncalves/laravel-rust-whatsapp-widget?style=flat-square)](LICENSE.md)
+
 A floating WhatsApp contact widget for [Laravel for Rust](https://laravel.com/rust):
 
 - **Agents** in a `whatsapp_agents` table (name, phone, optional pre-filled message and image); only active agents show up.
