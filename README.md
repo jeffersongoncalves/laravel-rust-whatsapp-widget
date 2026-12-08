@@ -23,7 +23,7 @@ Rust port of [jeffersongoncalves/laravel-whatsapp-widget](https://github.com/jef
 
 ```toml
 [dependencies]
-laravel-rust-whatsapp-widget = "0.1"
+jeffersongoncalves-laravel-rust-whatsapp-widget = "0.1"
 ```
 
 ```rust

@@ -1,5 +1,5 @@
 [package]
-name = "laravel-rust-whatsapp-widget"
+name = "jeffersongoncalves-laravel-rust-whatsapp-widget"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.99"
@@ -7,6 +7,9 @@ description = "Floating WhatsApp contact widget for Laravel for Rust: agents tab
 license = "MIT"
 repository = "https://github.com/jeffersongoncalves/laravel-rust-whatsapp-widget"
 keywords = ["laravel", "whatsapp", "widget", "chat", "support"]
+
+[lib]
+name = "laravel_rust_whatsapp_widget"
 
 [dependencies]
 form_urlencoded = "1"
